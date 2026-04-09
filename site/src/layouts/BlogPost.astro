@@ -14,73 +14,58 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
 	</head>
 
-	<body>
+	<body class="bg-slate-50">
 		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
+
+		<!-- Post header: full-width gradient banner -->
+		<div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-6 py-16 sm:py-20">
+			<div class="max-w-3xl mx-auto">
+				<p class="text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
+					<FormattedDate date={pubDate} />
+					{updatedDate && (
+						<span class="text-slate-400 font-normal normal-case tracking-normal ml-2 italic">
+							&middot; Updated <FormattedDate date={updatedDate} />
+						</span>
+					)}
+				</p>
+				<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+					{title}
+				</h1>
+				{description && (
+					<p class="text-slate-300 text-lg leading-relaxed max-w-2xl">{description}</p>
+				)}
+			</div>
+		</div>
+
+		<!-- Hero image (if present) -->
+		{heroImage && (
+			<div class="max-w-4xl mx-auto px-6 -mt-8 mb-4">
+				<Image
+					width={1020}
+					height={510}
+					src={heroImage}
+					alt=""
+					class="rounded-2xl shadow-2xl w-full"
+				/>
+			</div>
+		)}
+
+		<!-- Article prose -->
+		<article class="max-w-3xl mx-auto px-6 py-12 sm:py-16">
+			<div class="prose prose-slate prose-lg max-w-none
+				prose-headings:font-bold prose-headings:text-slate-900
+				prose-a:text-blue-600 prose-a:font-medium
+				prose-code:text-slate-800 prose-code:bg-slate-100 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.875em] prose-code:font-normal prose-code:before:content-none prose-code:after:content-none
+				prose-pre:bg-slate-900 prose-pre:shadow-lg prose-pre:rounded-xl
+				prose-blockquote:border-blue-500 prose-blockquote:text-slate-500 prose-blockquote:not-italic
+				prose-img:rounded-xl prose-img:shadow-md
+				prose-hr:border-slate-200">
+				<slot />
+			</div>
+		</article>
+
 		<Footer />
 	</body>
 </html>
