@@ -1,0 +1,159 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+
+		<!-- Hero -->
+		<section class="hero">
+			<div class="hero-inner">
+				<p class="hero-greeting">Hello, I'm</p>
+				<h1 class="hero-name">{SITE_AUTHOR}</h1>
+				<p class="hero-role">{SITE_ROLE}</p>
+				<p class="hero-bio">
+					Currently working on AI/ML applications and infrastructure.
+					I enjoy writing about technology and engineering.
+					Based in London.
+				</p>
+				<div class="hero-ctas">
+					<a href="/cv" class="btn btn-primary">View CV</a>
+					<a href="/blog" class="btn btn-secondary">Read Blog →</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Recent posts -->
+		<main>
+			<div class="section-header">
+				<span class="section-label">Recent Writing</span>
+				<a href="/blog" class="view-all">View all posts →</a>
+			</div>
+
+			<div class="post-grid">
+				{posts.map((post) => (
+					<a href={`/blog/${post.id}/`} class="post-card">
+						<p class="post-card-date"><FormattedDate date={post.data.pubDate} /></p>
+						<h2 class="post-card-title">{post.data.title}</h2>
+						{post.data.description && (
+							<p class="post-card-desc">{post.data.description}</p>
+						)}
+					</a>
+				))}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Hero */
+	.hero {
+		background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+		color: #f1f5f9;
+		padding: 5em 1.5em;
+	}
+
+	.hero-inner {
+		max-width: 760px;
+		margin: 0 auto;
+	}
+
+	.hero-greeting {
+		font-size: 1em;
+		color: #94a3b8;
+		margin: 0 0 0.25em 0;
+		font-weight: 500;
+	}
+
+	.hero-name {
+		font-size: clamp(2.5em, 6vw, 4em);
+		color: #fff;
+		margin: 0 0 0.15em 0;
+		line-height: 1.1;
+	}
+
+	.hero-role {
+		font-size: 1.1em;
+		color: #93c5fd;
+		font-weight: 600;
+		margin: 0 0 1em 0;
+		letter-spacing: 0.01em;
+	}
+
+	.hero-bio {
+		font-size: 1.05em;
+		color: #cbd5e1;
+		max-width: 540px;
+		line-height: 1.7;
+		margin: 0 0 2em 0;
+	}
+
+	.hero-ctas {
+		display: flex;
+		gap: 0.75em;
+		flex-wrap: wrap;
+	}
+
+	/* Override secondary button for dark hero background */
+	.hero-ctas .btn-secondary {
+		color: #f1f5f9;
+		border-color: rgba(255, 255, 255, 0.35);
+	}
+
+	.hero-ctas .btn-secondary:hover {
+		background: rgba(255, 255, 255, 0.1);
+		border-color: rgba(255, 255, 255, 0.6);
+		color: #fff;
+	}
+
+	/* Main content */
+	main {
+		width: 760px;
+		max-width: calc(100% - 2em);
+		margin: 0 auto;
+		padding: 3em 1em;
+	}
+
+	.section-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1.25em;
+	}
+
+	.view-all {
+		font-size: 0.875em;
+		color: var(--accent);
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.view-all:hover { text-decoration: underline; }
+
+	.post-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 1em;
+		margin-bottom: 1.5em;
+	}
+
+	@media (max-width: 600px) {
+		.hero { padding: 3em 1em; }
+		.post-grid { grid-template-columns: 1fr; }
+	}
+</style>
