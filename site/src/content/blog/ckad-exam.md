@@ -1,6 +1,5 @@
 ---
 title: 'How I passed the Certified Kubernetes Application Developer (CKAD) exam'
-description: 'A helpful guide for anyone interested in the CKAD certification'
 pubDate: 'Apr 24 2023'
 heroImage: '../../assets/containers.webp'
 ---

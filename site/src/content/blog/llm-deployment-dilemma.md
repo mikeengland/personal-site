@@ -1,6 +1,5 @@
 ---
 title: 'The LLM Deployment Dilemma: Third-Party APIs or Self-Hosting?'
-description: 'A brief look into whether you should use third-party LLMs or self-host your own'
 pubDate: 'Apr 08 2024'
 heroImage: '../../assets/self-hosting.webp'
 ---

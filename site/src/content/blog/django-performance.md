@@ -1,6 +1,5 @@
 ---
 title: 'Debugging query performance issues when using the Django ORM'
-description: 'Various approaches to help you improve Django ORM performance'
 pubDate: 'Jan 12 2020'
 ---
 
